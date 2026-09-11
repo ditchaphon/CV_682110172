@@ -1,0 +1,21 @@
+{
+  "name": "ditchaphon-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "format": "prettier --write src scripts/build.mjs styles index.html README.md",
+    "models:export": "/Applications/Blender.app/Contents/MacOS/Blender --background --python scripts/blender/export_models.py"
+  },
+  "dependencies": {
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.9",
+    "prettier": "3.6.2"
+  }
+}

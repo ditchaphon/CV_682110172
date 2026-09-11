@@ -1,303 +1,438 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio CV ของ Ditchaphon Jantanakhet, Front-end Developer">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio CV ของ Ditchaphon Jantanakhet, Front-end Developer"
+    />
     <title>Ditchaphon Jantanakhet | Front-end Developer</title>
-    <link rel="stylesheet" href="CV.css">
-</head>
-<body>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/theme.css" />
+    <link rel="stylesheet" href="styles/motion.css" />
+    <link rel="stylesheet" href="styles/model-viewer.css" />
+  </head>
+  <body>
     <header class="site-header" id="siteHeader">
-        <nav class="nav container" aria-label="Main navigation">
-            <a class="brand" href="#home" aria-label="Go to home">
-                <span class="brand-mark">DJ</span>
-                <span class="brand-text">Ditchaphon</span>
-            </a>
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Go to home">
+          <span class="brand-mark">DJ</span>
+          <span class="brand-text">Ditchaphon Jantanakhet</span>
+        </a>
 
-            <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-            <ul class="nav-menu" id="navMenu">
-                <li><a class="nav-link active" href="#home">Home</a></li>
-                <li><a class="nav-link" href="#projects">Projects</a></li>
-                <li><a class="nav-link" href="#skills">Skills</a></li>
-                <li><a class="nav-link" href="#growth">Growth</a></li>
-                <li><a class="nav-link" href="#leadership">Leadership</a></li>
-                <li><a class="nav-link" href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a class="nav-link active" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#growth">Growth</a></li>
+          <li><a class="nav-link" href="#leadership">Leadership</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main>
-        <section class="hero section" id="home">
-            <div class="container hero-grid">
-                <div class="hero-content">
-                    <p class="eyebrow">Front-end Developer</p>
-                    <h1>Ditchaphon Jantanakhet</h1>
-                    <p class="hero-summary">
-                        ผมชื่อปอนด์ มีความชื่นชอบในสายงาน Development 
-                        มีประสบการณ์ทำโปรเจกต์ร่วมกับทีม รับบทบาท Front-end Developer, Project Manager
-                        และ Teaching Assistant ในงานด้าน AI และ Web Development
-                    </p>
+      <section class="hero section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow">Front-end Developer</p>
+            <h1>
+              Building useful <span class="accent">digital experiences</span>
+            </h1>
+            <p class="hero-summary">
+              ผมชื่อปอนด์ — มีความชื่นชอบในสายงาน Development
+            </p>
+            <p class="hero-summary">
+              มีประสบการณ์ทำโปรเจกต์ร่วมกับทีม ตามเทรนด์การพัฒนาเว็บและ UX
+              Thinking
+            </p>
 
-                    <div class="hero-actions">
-                        <a class="button primary" href="#projects">View Projects</a>
-                        <a class="button ghost" href="#contact">Contact Me</a>
-                    </div>
-
-                    <dl class="hero-meta" aria-label="Profile highlights">
-                        <div>
-                            <dt>focus</dt>
-                            <dd>Communication, Responsive Web, UX Thinking</dd>
-                        </div>
-                        <div>
-                            <dt>Location</dt>
-                            <dd>CAMT, Chiang Mai University</dd>
-                        </div>
-                    </dl>
-                </div>
-
-                <aside class="profile-card" aria-label="Developer profile card">
-                    <div class="profile-photo-wrap">
-                        <img src="images/Logo.jpeg" alt="Ditchaphon Jantanakhet" class="profile-photo">
-                    </div>
-
-                    <div class="code-card">
-                        <div class="code-card-bar">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-                        <pre><code>const developer = {
-  name: "Pound",
-  role: "Front-end Developer",
-  mindset: "Build, learn, improve",
-  stack: ["HTML", "CSS", "JavaScript"]
-};</code></pre>
-                    </div>
-                </aside>
+            <div class="hero-actions">
+              <a class="button city-launch" href="#city" data-city-open
+                >Explore City <span aria-hidden="true">↗</span></a
+              >
+              <a class="button primary" href="#projects">View Projects</a>
+              <a class="button ghost" href="#contact">Contact Me</a>
             </div>
-        </section>
 
-        <section class="section" id="projects">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="eyebrow">Selected Work</p>
-                    <h2>Projects & Experience</h2>
-                    <p>โปรเจกต์ที่สะท้อนทั้งการพัฒนาเว็บ การทำงานกับผู้ใช้จริง และการทำงานเป็นทีม</p>
-                </div>
+            <dl class="hero-meta" aria-label="Profile highlights">
+              <div>
+                <dt>GPAX</dt>
+                <dd>3.45</dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>CAMT, Chiang Mai University</dd>
+              </div>
+            </dl>
+          </div>
 
-                <div class="project-grid">
-                    <article class="project-card featured">
-                        <div class="card-topline">
-                            <span>Production Project</span>
-                            <span>Front-end / PM</span>
-                        </div>
-                        <h3>AI-Powered Smart City Leadership</h3>
-                        <p>
-                            พัฒนาแนวคิดและหน้าตัวอย่างระบบ Smart Map สำหรับบริหารจัดการทรัพย์สินสาธารณะของเทศบาล
-                            เช่น ไฟส่องสว่าง จุดบริการ Wi-Fi และท่อประปาดับเพลิง เพื่อให้เจ้าหน้าที่ติดตามสถานะ
-                            วางแผนบำรุงรักษา และจัดการทรัพยากรได้เป็นระบบมากขึ้น
-                        </p>
-                        <ul class="tag-list">
-                            <li>Requirement Gathering</li>
-                            <li>Front-end Prototype</li>
-                            <li>Smart Map</li>
-                        </ul>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="card-topline">
-                            <span>Competition</span>
-                            <span>UX Designer</span>
-                        </div>
-                        <h3>HYLIFE Hackathon 2025</h3>
-                        <p>
-                            ออกแบบ solution เพื่อแก้ปัญหาให้เกษตรกร พร้อมนำเสนอแนวคิดผลิตภัณฑ์ให้ตอบโจทย์ผู้ใช้จริง
-                            และน่าสนใจสำหรับนักลงทุน ได้รับรางวัล 3rd Place Winner
-                        </p>
-                        <ul class="tag-list">
-                            <li>UX Research</li>
-                            <li>Pitching</li>
-                            <li>Problem Solving</li>
-                        </ul>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="card-topline">
-                            <span>Academic</span>
-                            <span>Simulation</span>
-                        </div>
-                        <h3>Shibuya Crossing Simulation</h3>
-                        <p>
-                            ศึกษาและจำลองระบบการจราจรบริเวณสี่แยกชิบูย่า เพื่อฝึกการออกแบบ logic
-                            การทำงานเป็นทีม และการแปลงโจทย์ซับซ้อนให้เป็นระบบที่เข้าใจได้
-                        </p>
-                        <ul class="tag-list">
-                            <li>Java</li>
-                            <li>Logic Design</li>
-                            <li>Teamwork</li>
-                        </ul>
-                    </article>
-                </div>
+          <aside class="profile-card" aria-label="Developer profile card">
+            <div class="profile-photo-wrap">
+              <img
+                src="images/Logo.jpeg"
+                alt="Ditchaphon Jantanakhet"
+                class="profile-photo"
+              />
             </div>
-        </section>
+          </aside>
+        </div>
+      </section>
 
-        <section class="section section-muted" id="skills">
-            <div class="container split-layout">
-                <div class="section-heading align-left">
-                    <p class="eyebrow">Technical Profile</p>
-                    <h2>Skills for building  web experiences</h2>
-                    <p>
-                        ทักษะด้านการพัฒนาเว็บ แก้ปัญหาที่มีอยู่จริงและการทำงานร่วมกับทีม
-                        ที่ช่วยให้ผมสามารถสร้างประสบการณ์ผู้ใช้ที่ดีและตอบโจทย์ธุรกิจได้
-                    </p>
+      <section
+        class="city-section"
+        id="city"
+        aria-label="Interactive portfolio city"
+      >
+        <div class="city-heading container">
+          <span class="eyebrow">City</span
+          ><span class="city-coordinate" aria-hidden="true"
+            >01 — 06 / EXPLORE</span
+          >
+        </div>
+        <div id="city-root"></div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-number">01 Projects</span>
+            <h2>Projects & Experience</h2>
+            <p>
+              โปรเจกต์ที่สะท้อนทั้งการพัฒนาเว็บ การทำงานกับผู้ใช้จริง
+              และการทำงานเป็นทีม
+            </p>
+          </div>
+
+          <div class="project-grid">
+            <article class="project-card featured">
+              <div class="card-topline">
+                <span>Production Project</span>
+                <span>Front-end / PM</span>
+              </div>
+              <a
+                class="project-media"
+                href="https://github.com/Hydra07188/ProjectPruta"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open ProjectPruta on GitHub"
+              >
+                <img
+                  src="images/project-pruta-smart-city.png"
+                  alt="หน้าจอระบบผังเมืองดิจิทัลสำหรับจัดการอุปกรณ์และสิ่งอำนวยความสะดวกของเทศบาล"
+                />
+                <span>Smart City Dashboard</span>
+              </a>
+              <h3>AI-Powered Smart City Leadership</h3>
+              <p>
+                พัฒนาแนวคิดและหน้าตัวอย่างระบบ Smart Map
+                สำหรับบริหารจัดการทรัพย์สินสาธารณะของเทศบาล เช่น ไฟส่องสว่าง
+                จุดบริการ Wi-Fi และท่อประปาดับเพลิง
+                เพื่อให้เจ้าหน้าที่ติดตามสถานะ วางแผนบำรุงรักษา
+                และจัดการทรัพยากรได้เป็นระบบมากขึ้น
+              </p>
+              <ul class="tag-list">
+                <li>Requirement Gathering</li>
+                <li>Front-end Prototype</li>
+                <li>Smart Map</li>
+              </ul>
+              <a
+                class="project-link"
+                href="https://github.com/Hydra07188/ProjectPruta"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View on GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <article class="project-card">
+              <div class="card-topline">
+                <span>Competition</span>
+                <span>UX Designer</span>
+              </div>
+              <figure class="project-media hackathon-media">
+                <img
+                  src="images/hylife-hackathon-2025.jpg"
+                  alt="ทีมผู้ชนะรางวัลอันดับ 3 HYLIFE Hackathon 2025 พร้อมป้ายรางวัล Smart Agri-Food and Supply Chain"
+                />
+                <span>3rd Place Winner</span>
+              </figure>
+              <h3>HYLIFE Hackathon 2025</h3>
+              <p>
+                ออกแบบ solution เพื่อแก้ปัญหาให้เกษตรกร
+                พร้อมนำเสนอแนวคิดผลิตภัณฑ์ให้ตอบโจทย์ผู้ใช้จริง
+                และน่าสนใจสำหรับนักลงทุน ได้รับรางวัล 3rd Place Winner
+              </p>
+              <ul class="tag-list">
+                <li>UX Research</li>
+                <li>Pitching</li>
+                <li>Problem Solving</li>
+              </ul>
+            </article>
+
+            <article class="project-card">
+              <div class="card-topline">
+                <span>Academic</span>
+                <span>Simulation</span>
+              </div>
+              <h3>Shibuya Crossing Simulation</h3>
+              <p>
+                ศึกษาและจำลองระบบการจราจรบริเวณสี่แยกชิบูย่า เพื่อฝึกการออกแบบ
+                logic การทำงานเป็นทีม
+                และการแปลงโจทย์ซับซ้อนให้เป็นระบบที่เข้าใจได้
+              </p>
+              <ul class="tag-list">
+                <li>Java</li>
+                <li>Logic Design</li>
+                <li>Teamwork</li>
+              </ul>
+            </article>
+
+            <article class="project-card project-card-wide">
+              <div class="project-wide-visual">
+                <div class="card-topline">
+                  <span>CCTV Management</span>
+                  <span>Monitoring Dashboard</span>
                 </div>
+                <a
+                  class="project-media cctv-media"
+                  href="https://github.com/PreturnPRO/Nan-Ngai-CCTV"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open CCTV-NanNang on GitHub"
+                >
+                  <img
+                    src="images/cctv-nannang-dashboard.png"
+                    alt="หน้าจอ CCTV-NanNang แสดงวิดีโอจากกล้องวงจรปิดแบบ Live Grid และรายการแจ้งเตือนจาก AI"
+                  />
+                  <span>Live Monitoring</span>
+                </a>
+              </div>
 
-                <div class="skill-panel">
-                    <div class="skill-group">
-                        <h3>Front-end</h3>
-                        <ul class="skill-list">
-                            <li>HTML5</li>
-                            <li>CSS3</li>
-                            <li>JavaScript</li>
-                            <li>Responsive Design</li>
-                        </ul>
-                    </div>
+              <div class="project-wide-content">
+                <h3>CCTV-NanNang</h3>
+                <p>
+                  ระบบ Dashboard
+                  สำหรับติดตามกล้องวงจรปิดจากหลายพื้นที่ในหน้าจอเดียว พร้อม Live
+                  Grid, Incident Log, Heatmap และระบบแจ้งเตือนเหตุการณ์ที่ตรวจพบ
+                  เพื่อช่วยให้เจ้าหน้าที่ตรวจสอบและตอบสนองต่อสถานการณ์ได้รวดเร็วขึ้น
+                </p>
+                <ul class="tag-list">
+                  <li>Live CCTV</li>
+                  <li>AI Detection</li>
+                  <li>Incident Management</li>
+                  <li>Dashboard UI</li>
+                </ul>
+                <a
+                  class="project-link"
+                  href="https://github.com/PreturnPRO/Nan-Ngai-CCTV"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
-                    <div class="skill-group">
-                        <h3>Design & Product</h3>
-                        <ul class="skill-list">
-                            <li>UX/UI Foundation</li>
-                            <li>Wireframe</li>
-                            <li>Dashboard Design</li>
-                            <li>Data Storytelling</li>
-                        </ul>
-                    </div>
+      <section class="section section-muted" id="skills">
+        <div class="container split-layout">
+          <div class="section-heading align-left">
+            <span class="section-number">02 // Tools & capabilities</span>
+            <h2>Skills for building web experiences</h2>
+            <p>
+              ทักษะด้านการพัฒนาเว็บ แก้ปัญหาที่มีอยู่จริงและการทำงานร่วมกับทีม
+              ที่ช่วยให้ผมสามารถสร้างประสบการณ์ผู้ใช้ที่ดีและตอบโจทย์ธุรกิจได้
+            </p>
+          </div>
 
-                    <div class="skill-group">
-                        <h3>Working Style</h3>
-                        <ul class="skill-list">
-                            <li>Team Collaboration</li>
-                            <li>Requirement Analysis</li>
-                            <li>Presentation</li>
-                            <li>Teaching Assistant</li>
-                        </ul>
-                    </div>
-                </div>
+          <div class="skill-panel">
+            <div class="skill-group">
+              <h3>Front-end</h3>
+              <ul class="skill-list">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Responsive Design</li>
+              </ul>
             </div>
-        </section>
 
-        <section class="section" id="growth">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="eyebrow">Self Development</p>
-                    <h2>Learning beyond the classroom</h2>
-                    <p>การอบรมและกิจกรรมที่ช่วยต่อยอดความเข้าใจด้าน UX, automation และ digital transformation</p>
-                </div>
-
-                <div class="timeline">
-                    <article class="timeline-item">
-                        <span class="timeline-dot"></span>
-                        <h3>UX/UI Foundation Program รุ่น 1</h3>
-                        <p>อบรมพื้นฐานการออกแบบ UX/UI กับบริษัท ที.ซี.ซี. เทคโนโลยี</p>
-                    </article>
-
-                    <article class="timeline-item">
-                        <span class="timeline-dot"></span>
-                        <h3>Data Storytelling & Dashboard Design</h3>
-                        <p>เรียนรู้การเล่าเรื่องด้วยข้อมูลและการออกแบบ dashboard กับบริษัท Zygen</p>
-                    </article>
-
-                    <article class="timeline-item">
-                        <span class="timeline-dot"></span>
-                        <h3>Intelligent Automation & Digital Transformation</h3>
-                        <p>ทำความเข้าใจแนวคิด automation และการเปลี่ยนผ่านองค์กรสู่ดิจิทัลกับบริษัท Zygen</p>
-                    </article>
-                </div>
+            <div class="skill-group">
+              <h3>Design & Product</h3>
+              <ul class="skill-list">
+                <li>UX/UI Foundation</li>
+                <li>Wireframe</li>
+                <li>Dashboard Design</li>
+                <li>Data Storytelling</li>
+              </ul>
             </div>
-        </section>
 
-        <section class="section section-muted" id="leadership">
-            <div class="container split-layout">
-                <div class="section-heading align-left">
-                    <p class="eyebrow">Leadership & Volunteer</p>
-                    <h2>Teaching Assistant and team support</h2>
-                    <p>
-                        ช่วยงานอาจารย์ในบทบาท TA ทั้งด้าน AI และ Web Development
-                        ฝึกการสื่อสาร การอธิบายเรื่องเทคนิคให้เข้าใจง่าย และการช่วยเหลือผู้เรียนที่มีพื้นฐานต่างกัน
-                    </p>
-                </div>
-
-                <div class="impact-grid">
-                    <div class="impact-card">
-                        <span>01</span>
-                        <h3>Communication</h3>
-                        <p>อธิบายโจทย์และแนวทางแก้ปัญหาให้คนในงานให้เข้าใจตรงกัน</p>
-                    </div>
-                    <div class="impact-card">
-                        <span>02</span>
-                        <h3>Ownership</h3>
-                        <p>การประสาน requirement</p>
-                    </div>
-                    <div class="impact-card">
-                        <span>03</span>
-                        <h3>Adaptability</h3>
-                        <p>พร้อมเรียนรู้เทคโนโลยีใหม่</p>
-                    </div>
-                </div>
+            <div class="skill-group">
+              <h3>Working Style</h3>
+              <ul class="skill-list">
+                <li>Team Collaboration</li>
+                <li>Requirement Analysis</li>
+                <li>Presentation</li>
+                <li>Teaching Assistant</li>
+              </ul>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <section class="section contact-section" id="contact">
-            <div class="container contact-grid">
-                <div>
-                    <p class="eyebrow">Contact</p>
-                    <h2>Let’s build something useful.</h2>
-                    <p>
-                        สนใจพูดคุยเรื่องโปรเจกต์ เว็บไซต์ หรือโอกาสฝึกงาน สามารถติดต่อได้จากช่องทาง
-                    </p>
+      <section class="section" id="growth">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-number">03 // Learning</span>
+            <h2>Learning beyond the classroom</h2>
+            <p>
+              การอบรมและกิจกรรมที่ช่วยต่อยอดความเข้าใจด้าน UX, automation และ
+              digital transformation
+            </p>
+          </div>
 
-                    <div class="contact-list">
-                        <a href="mailto:ditchaphon_j@cmu.ac.th">ditchaphon_j@cmu.ac.th</a>
-                        <a href="tel:+66654204918">065-420-4918</a>
-                        <a href="https://www.bing.com/maps/search?FORM=HDRSC6&q=CAMT+&cp=18.800358%7E98.950676&lvl=16&style=r" target="_blank" rel="noreferrer">
-                            CAMT, Chiang Mai University
-                        </a>
-                        <a href="https://github.com/Hydra07188" target="_blank" rel="noreferrer">GitHub: Hydra07188</a>
-                    </div>
-                </div>
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="timeline-dot"></span>
+              <h3>UX/UI Foundation Program รุ่น 1</h3>
+              <p>อบรมพื้นฐานการออกแบบ UX/UI กับบริษัท ที.ซี.ซี. เทคโนโลยี</p>
+            </article>
 
-                <form class="contact-form" id="contactForm">
-                    <label>
-                        Name
-                        <input type="text" name="name" placeholder="Your name" required>
-                    </label>
-                    <label>
-                        Email
-                        <input type="email" name="email" placeholder="you@example.com" required>
-                    </label>
-                    <label>
-                        Message
-                        <textarea name="message" placeholder="Tell me about your project" required></textarea>
-                    </label>
-                    <button class="button primary full" type="submit">Send Message</button>
-                </form>
+            <article class="timeline-item">
+              <span class="timeline-dot"></span>
+              <h3>Data Storytelling & Dashboard Design</h3>
+              <p>
+                เรียนรู้การเล่าเรื่องด้วยข้อมูลและการออกแบบ dashboard กับบริษัท
+                Zygen
+              </p>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-dot"></span>
+              <h3>Intelligent Automation & Digital Transformation</h3>
+              <p>
+                ทำความเข้าใจแนวคิด automation
+                และการเปลี่ยนผ่านองค์กรสู่ดิจิทัลกับบริษัท Zygen
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="leadership">
+        <div class="container split-layout">
+          <div class="section-heading align-left">
+            <span class="section-number">04 // Leadership</span>
+            <h2>Teaching Assistant and team support</h2>
+            <p>
+              ช่วยงานอาจารย์ในบทบาท TA ทั้งด้าน AI และ Web Development
+              ฝึกการสื่อสาร การอธิบายเรื่องเทคนิคให้เข้าใจง่าย
+              และการช่วยเหลือผู้เรียนที่มีพื้นฐานต่างกัน
+            </p>
+          </div>
+
+          <div class="impact-grid">
+            <div class="impact-card">
+              <span>01</span>
+              <h3>Communication</h3>
+              <p>อธิบายโจทย์และแนวทางแก้ปัญหาให้คนในงานให้เข้าใจตรงกัน</p>
             </div>
-        </section>
+            <div class="impact-card">
+              <span>02</span>
+              <h3>Ownership</h3>
+              <p>การประสาน requirement</p>
+            </div>
+            <div class="impact-card">
+              <span>03</span>
+              <h3>Adaptability</h3>
+              <p>พร้อมเรียนรู้เทคโนโลยีใหม่</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div class="container contact-grid">
+          <div>
+            <span class="section-number">05 // Contact</span>
+            <h2>Let’s build something useful</h2>
+            <p>
+              สนใจพูดคุยเรื่องโปรเจกต์ เว็บไซต์ หรือโอกาสฝึกงาน
+              สามารถติดต่อได้จากช่องทาง
+            </p>
+
+            <div class="contact-list">
+              <a href="mailto:ditchaphon_j@cmu.ac.th">ditchaphon_j@cmu.ac.th</a>
+              <a href="tel:+66654204918">065-420-4918</a>
+              <a
+                href="https://www.bing.com/maps/search?FORM=HDRSC6&q=CAMT+&cp=18.800358%7E98.950676&lvl=16&style=r"
+                target="_blank"
+                rel="noreferrer"
+              >
+                CAMT, Chiang Mai University
+              </a>
+              <a
+                href="https://github.com/Hydra07188"
+                target="_blank"
+                rel="noreferrer"
+                >GitHub: Hydra07188</a
+              >
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <label>
+              Name
+              <input type="text" name="name" placeholder="Your name" required />
+            </label>
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </label>
+            <label>
+              Message
+              <textarea
+                name="message"
+                placeholder="Tell me about your project"
+                required
+              ></textarea>
+            </label>
+            <button class="button primary full" type="submit">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-grid">
-            <p>© 2026.</p>
-            <a href="#home">Back to top</a>
-        </div>
+      <div class="container footer-grid">
+        <p>© 2026</p>
+        <a href="#home">Back to top</a>
+      </div>
     </footer>
 
-    <script src="CV.js"></script>
-</body>
+    <script src="assets/portfolio-app.js" defer></script>
+  </body>
 </html>
