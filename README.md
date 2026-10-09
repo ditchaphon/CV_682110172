@@ -20,12 +20,6 @@ npm run dev
 หลังแก้โค้ดให้รีเฟรชหน้าเว็บ ตัว build จะรวมไฟล์ใหม่ให้อัตโนมัติ
 เมื่อแก้เสร็จใช้ `npm run build` เพื่ออัปเดตไฟล์พร้อมใช้
 
-## CV
-
-กดปุ่ม **Download CV** (หรือสั่งพิมพ์หน้าเว็บ) แล้วเลือก _Save as PDF_
-`src/cv/buildCv.js` ดึงชื่อ ช่องทางติดต่อ Skills การอบรม โปรเจกต์ และงาน TA จาก `index.html`
-มาจัดเป็น CV หน้าเดียว A4 จึงแก้ข้อมูลที่ `index.html` ที่เดียว CV ก็อัปเดตตาม (อย่าลืม `npm run build`)
-
 ## จะแก้อะไร ให้เปิดไฟล์ไหน
 
 | สิ่งที่จะเปลี่ยน                         | ไฟล์                              |
@@ -36,8 +30,6 @@ npm run dev
 | ปุ่มเมืองและหน้าต่างรายละเอียดโปรเจกต์   | `styles/model-viewer.css`         |
 | เปิดเมือง เปิดห้อง ปิดรายละเอียด         | `src/App.jsx`                     |
 | หน้าต่างแสดงโปรเจกต์                     | `src/components/ProjectPanel.jsx` |
-| หน้าตา CV (ตอนพิมพ์ / Save as PDF)       | `styles/cv.css`                   |
-| ข้อมูลส่วนไหนถูกดึงไปใส่ CV              | `src/cv/buildCv.js`               |
 | ตำแหน่งป้ายบนอาคาร/โต๊ะ                  | `src/data/sceneConfig.js`         |
 | รูปทรงและสีของเมือง                      | `models/coastal-city.blend`       |
 | รูปทรงและเฟอร์นิเจอร์ในห้อง Projects     | `models/projects-room.blend`      |

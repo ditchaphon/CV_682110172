@@ -6,9 +6,6 @@ export function readProjects() {
       const link = card.querySelector(".project-link");
       return {
         title: card.querySelector("h3").textContent,
-        labels: [...card.querySelectorAll(".card-topline span")].map((label) =>
-          label.textContent.trim(),
-        ),
         paragraphs: [...card.querySelectorAll("p")].map((p) =>
           p.textContent.trim(),
         ),
