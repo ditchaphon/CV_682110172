@@ -1,11 +1,9 @@
-import cityFile from "../../models/coastal-city.glb";
-import roomFile from "../../models/projects-room.glb";
-
+// model คือชื่อไฟล์ใน models/ (ไม่ต้องใส่ .glb)
 // ตำแหน่งป้ายใช้พิกัดจาก Blender: [X, Y, Z]
 // เปลี่ยนตำแหน่งอาคารใน Blender แล้วแก้ตัวเลขที่นี่ให้ตรงกัน
 export const scenes = {
   city: {
-    file: cityFile,
+    model: "coastal-city",
     title: "DJ City",
     labels: [
       { id: "home", text: "Home", position: [2, -25, 12] },
@@ -17,7 +15,7 @@ export const scenes = {
     ],
   },
   room: {
-    file: roomFile,
+    model: "projects-room",
     title: "Projects & Experience",
     labels: [
       { id: "0", text: "01 · Smart City", position: [-4, 3.2, 4] },

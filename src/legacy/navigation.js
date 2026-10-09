@@ -87,10 +87,15 @@ window.addEventListener("resize", () => {
   }
 });
 
+// ไม่มี backend: เปิดแอปอีเมลของผู้เข้าชมพร้อมข้อความที่กรอก
+// ส่งถึงอีเมลเดียวกับลิงก์ mailto ในส่วน Contact
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
-  contactForm.reset();
-  alert("Thanks for your message. I will get back to you soon.");
+  const mailto = document.querySelector('.contact-list a[href^="mailto:"]');
+  const data = new FormData(contactForm);
+  const subject = `Portfolio contact from ${data.get("name")}`;
+  const body = `${data.get("message")}\n\n${data.get("name")} <${data.get("email")}>`;
+  window.location.href = `${mailto.href}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 
 const revealGroups = [

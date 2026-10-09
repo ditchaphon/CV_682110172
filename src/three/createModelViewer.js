@@ -4,6 +4,28 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 // ไฟล์นี้เป็นส่วนเทคนิคของตัวแสดง 3D: โหลด GLB / กล้อง / แสง / การคลิก
 // การแก้สี รูปทรง โต๊ะ และอาคาร ให้แก้ไฟล์ .blend ไม่ต้องแก้ที่นี่
+
+// โหลด assets/models/<name>.js (สร้างตอน build) ครั้งเดียวต่อโมเดล แล้วจำไว้ใช้ซ้ำ
+const modelRequests = {};
+function loadModel(name) {
+  modelRequests[name] ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = `assets/models/${name}.js`;
+    script.onload = () => {
+      const base64 = window.portfolioModels?.[name];
+      if (!base64) return reject(new Error(`ไม่พบโมเดล ${name}`));
+      delete window.portfolioModels[name];
+      resolve(Uint8Array.from(atob(base64), (char) => char.charCodeAt(0)));
+    };
+    script.onerror = () => {
+      delete modelRequests[name];
+      reject(new Error(`โหลด ${script.src} ไม่สำเร็จ`));
+    };
+    document.head.append(script);
+  });
+  return modelRequests[name];
+}
+
 export function createModelViewer(container, config, night, onPick) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -94,10 +116,17 @@ export function createModelViewer(container, config, night, onPick) {
   }
   const observer = new ResizeObserver(resize);
   observer.observe(container);
-  const visibilityObserver = new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-    needsRender = true;
-  });
+  // เริ่มโหลดโมเดลเมื่อเมืองใกล้เข้ามาในจอ ไม่ให้หน่วงการเปิดหน้าแรก
+  let markSeen;
+  const seen = new Promise((resolve) => (markSeen = resolve));
+  const visibilityObserver = new IntersectionObserver(
+    (entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible) markSeen();
+      needsRender = true;
+    },
+    { rootMargin: "400px 0px" },
+  );
   visibilityObserver.observe(container);
 
   function disposeModel(object) {
@@ -112,73 +141,78 @@ export function createModelViewer(container, config, night, onPick) {
     });
   }
 
-  // GLB ถูกฝังใน bundle ตอน build เพื่อรองรับการดับเบิลคลิก index.html
-  const ready = new Promise((resolve, reject) => {
-    const base64 = config.file.split(",")[1];
-    const binary = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
-    new GLTFLoader().parse(
-      binary.buffer,
-      "",
-      (gltf) => {
-        if (disposed) {
-          disposeModel(gltf.scene);
-          return;
-        }
-        model = gltf.scene;
-        model.traverse((object) => {
-          if (!object.isMesh) return;
-          object.castShadow = true;
-          object.receiveShadow = true;
-          if (night && object.material.name === "glass") {
-            object.material.emissive.setHex(0xffc968);
-            object.material.emissiveIntensity = 1.4;
-          }
-        });
-        scene.add(model);
-        const bounds = new THREE.Box3().setFromObject(model);
-        const size = bounds.getSize(new THREE.Vector3());
-        const center = bounds.getCenter(new THREE.Vector3());
-        modelHeight = Math.max(size.x, size.z) * 1.16;
-        controls.target.copy(center);
-        camera.position
-          .copy(center)
-          .add(new THREE.Vector3(1, 1.05, 1.35).multiplyScalar(modelHeight));
-        sun.target.position.copy(center);
-        scene.add(sun.target);
-        const shadowSize = modelHeight * 0.65;
-        Object.assign(sun.shadow.camera, {
-          left: -shadowSize,
-          right: shadowSize,
-          top: shadowSize,
-          bottom: -shadowSize,
-          near: 0.1,
-          far: modelHeight * 5,
-        });
-        sun.shadow.camera.updateProjectionMatrix();
-        controls.update();
-        // วัดขอบเขตตามมุมกล้องจริง เพื่อไม่ให้ห้องถูกตัดขอบบนมือถือ
-        camera.updateMatrixWorld();
-        const corners = [];
-        for (const x of [bounds.min.x, bounds.max.x])
-          for (const y of [bounds.min.y, bounds.max.y])
-            for (const z of [bounds.min.z, bounds.max.z])
-              corners.push(
-                new THREE.Vector3(x, y, z).applyMatrix4(
-                  camera.matrixWorldInverse,
-                ),
-              );
-        const screenBounds = new THREE.Box3()
-          .setFromPoints(corners)
-          .getSize(new THREE.Vector3());
-        fitWidth = screenBounds.x;
-        fitHeight = screenBounds.y;
-        controls.saveState();
-        resize();
-        resolve();
-      },
-      reject,
+  const ready = seen
+    .then(() => loadModel(config.model))
+    .then(
+      (binary) =>
+        new Promise((resolve, reject) => {
+          if (disposed) return resolve();
+          new GLTFLoader().parse(
+            binary.buffer,
+            "",
+            (gltf) => {
+              if (disposed) {
+                disposeModel(gltf.scene);
+                return;
+              }
+              model = gltf.scene;
+              model.traverse((object) => {
+                if (!object.isMesh) return;
+                object.castShadow = true;
+                object.receiveShadow = true;
+                if (night && object.material.name === "glass") {
+                  object.material.emissive.setHex(0xffc968);
+                  object.material.emissiveIntensity = 1.4;
+                }
+              });
+              scene.add(model);
+              const bounds = new THREE.Box3().setFromObject(model);
+              const size = bounds.getSize(new THREE.Vector3());
+              const center = bounds.getCenter(new THREE.Vector3());
+              modelHeight = Math.max(size.x, size.z) * 1.16;
+              controls.target.copy(center);
+              camera.position
+                .copy(center)
+                .add(
+                  new THREE.Vector3(1, 1.05, 1.35).multiplyScalar(modelHeight),
+                );
+              sun.target.position.copy(center);
+              scene.add(sun.target);
+              const shadowSize = modelHeight * 0.65;
+              Object.assign(sun.shadow.camera, {
+                left: -shadowSize,
+                right: shadowSize,
+                top: shadowSize,
+                bottom: -shadowSize,
+                near: 0.1,
+                far: modelHeight * 5,
+              });
+              sun.shadow.camera.updateProjectionMatrix();
+              controls.update();
+              // วัดขอบเขตตามมุมกล้องจริง เพื่อไม่ให้ห้องถูกตัดขอบบนมือถือ
+              camera.updateMatrixWorld();
+              const corners = [];
+              for (const x of [bounds.min.x, bounds.max.x])
+                for (const y of [bounds.min.y, bounds.max.y])
+                  for (const z of [bounds.min.z, bounds.max.z])
+                    corners.push(
+                      new THREE.Vector3(x, y, z).applyMatrix4(
+                        camera.matrixWorldInverse,
+                      ),
+                    );
+              const screenBounds = new THREE.Box3()
+                .setFromPoints(corners)
+                .getSize(new THREE.Vector3());
+              fitWidth = screenBounds.x;
+              fitHeight = screenBounds.y;
+              controls.saveState();
+              resize();
+              resolve();
+            },
+            reject,
+          );
+        }),
     );
-  });
 
   const raycaster = new THREE.Raycaster();
   let down = { x: 0, y: 0 };
