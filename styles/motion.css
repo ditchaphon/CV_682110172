@@ -221,6 +221,10 @@ body {
 .project-media img {
   border-radius: 0 0 12px 12px;
 }
+/* รูปที่เป็นลิงก์ (<a>) จะได้เส้นใต้จากเบราว์เซอร์ติดมาที่จุด ● ● ● ด้วย */
+.project-media {
+  text-decoration: none;
+}
 .project-media::before {
   content: "● ● ●";
   display: block;
