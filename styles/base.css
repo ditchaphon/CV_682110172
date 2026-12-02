@@ -561,6 +561,9 @@ h3 {
     border-color 180ms ease,
     gap 180ms ease;
 }
+.project-link + .project-link {
+  margin-left: 24px;
+}
 .project-link:hover {
   gap: 13px;
   border-color: var(--green);
