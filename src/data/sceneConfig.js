@@ -17,11 +17,17 @@ export const scenes = {
   room: {
     model: "projects-room",
     title: "Projects & Experience",
+    // id ต้องตรงกับหัวข้อ <h3> ของการ์ดใน index.html เพื่อให้โต๊ะเปิดโปรเจกต์ถูกอัน
+    // แม้จะเพิ่ม ลบ หรือสลับลำดับการ์ด
     labels: [
-      { id: "0", text: "01 · Smart City", position: [-4, 3.2, 4] },
-      { id: "1", text: "02 · HYLIFE", position: [3.4, 3.2, 4] },
-      { id: "2", text: "03 · Shibuya", position: [-4, -2, 4] },
-      { id: "3", text: "04 · CCTV", position: [3.4, -2, 4] },
+      {
+        id: "AI-Powered Smart City Leadership",
+        text: "Smart City",
+        position: [-4, 3.2, 4],
+      },
+      { id: "HYLIFE Hackathon 2025", text: "HYLIFE", position: [3.4, 3.2, 4] },
+      { id: "กองดอง (GongDong)", text: "GongDong", position: [-4, -2, 4] },
+      { id: "CCTV-NanNang", text: "CCTV", position: [3.4, -2, 4] },
     ],
   },
 };

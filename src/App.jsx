@@ -25,7 +25,13 @@ export default function App() {
     setExpanded(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   }, []);
-  const openProject = useCallback((id) => setSelectedProject(Number(id)), []);
+  const openProject = useCallback(
+    (title) => {
+      const index = projects.findIndex((project) => project.title === title);
+      if (index !== -1) setSelectedProject(index);
+    },
+    [projects],
+  );
 
   useEffect(() => {
     const open = (event) => {
